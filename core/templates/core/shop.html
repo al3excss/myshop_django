@@ -1,0 +1,23 @@
+{% extends 'core/base.html' %}
+{% block title %}Shop{% endblock %}
+{% block content %}
+<h2 style="text-align:center; margin-bottom:20px;">Produse disponibile</h2>
+
+<div class="product-grid">
+    {% for product in products %}
+    <div class="product-card">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% endif %}
+        <h3>{{ product.name }}</h3>
+        <p class="description">{{ product.description }}</p>
+        <p class="price"><strong>{{ product.price }} RON</strong></p>
+        <a href="{% url 'add_to_cart' product.id %}" class="btn">Adaugă în coș</a>
+    </div>
+    {% empty %}
+    <p>Momentan nu există produse disponibile.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+
+

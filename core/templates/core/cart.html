@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+{% block title %}Coșul de cumpărături{% endblock %}
+{% block content %}
+<h2>Coșul tău</h2>
+
+{% if products %}
+<table class="cart-table">
+    <tr>
+        <th>Produs</th>
+        <th>Cantitate</th>
+        <th>Preț unitar</th>
+        <th>Total</th>
+        <th>Acțiuni</th>
+    </tr>
+    {% for product in products %}
+    <tr>
+        <td>{{ product.name }}</td>
+        <td>
+            <div class="quantity-controls">
+                <a href="{% url 'decrease_quantity' product.id %}" class="btn-qty">−</a>
+                <span>{{ product.quantity }}</span>
+                <a href="{% url 'increase_quantity' product.id %}" class="btn-qty">+</a>
+            </div>
+        </td>
+        <td>{{ product.price }} RON</td>
+        <td>{{ product.total_price }} RON</td>
+        <td>
+            <a href="{% url 'remove_from_cart' product.id %}" class="btn-remove">Șterge</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3 style="text-align:center;">Total: {{ total }} RON</h3>
+<a href="{% url 'shop' %}" class="btn">Continuă cumpărăturile</a>
+{% else %}
+<p>Coșul tău este gol.</p>
+{% endif %}
+{% endblock %}
+
